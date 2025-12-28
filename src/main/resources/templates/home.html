@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F7F7F7;
+        }
+
+        h1 {
+            text-align: center;
+            color: #003366;
+        }
+
+        form {
+            width: 500px;
+            margin: 0 auto;
+            background-color: #FFF;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="checkbox"] {
+            border: 1px solid #CCC;
+            border-radius: 3px;
+            padding: 5px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        button[type="submit"] {
+            background-color: #003366;
+            color: #FFF;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #002244;
+        }
+    </style>
+</head>
+<body>
+    <h1>Password Generator</h1>
+
+    <form method="post" data-th-action="@{/generate}">
+        <div>
+            <label for="websiteName">Name of Website:</label>
+            <input type="text" id="websiteName" name="websiteName" required>
+        </div>
+        <br>
+        <div>
+            <label for="length">Password Length:</label>
+            <input type="number" id="length" name="length" min="1" max="50" required>
+        </div>
+        <br>
+        <div>
+            <label for="includeNumbers">Include Numbers:</label>
+            <input type="checkbox" id="includeNumbers" name="includeNumbers" checked>
+        </div>
+        <br>
+        <div>
+            <label for="includeUppercase">Include Uppercase Letters:</label>
+            <input type="checkbox" id="includeUppercase" name="includeUppercase" checked>
+        </div>
+        <br>
+        <div>
+            <label for="includeLowercase">Include Lowercase Letters:</label>
+            <input type="checkbox" id="includeLowercase" name="includeLowercase" checked>
+        </div>
+        <br>
+        <div>
+            <label for="includeSymbols">Include Symbols:</label>
+            <input type="checkbox" id="includeSymbols" name="includeSymbols" checked>
+        </div>
+        <br>
+        <button type="submit">Generate Password</button>
+    </form>
+</body>
+</html>

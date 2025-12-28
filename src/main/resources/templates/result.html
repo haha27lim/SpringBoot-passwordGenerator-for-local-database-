@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Generator Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .result-container {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            margin: 50px auto;
+            padding: 30px;
+        }
+        .result-container p {
+            font-size: 24px;
+            margin: 0;
+        }
+        .result-container p:first-child {
+            margin-top: 10px;
+        }
+        .result-container p span {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0095ff;
+        }
+        .result-container button {
+            margin-top: 30px;
+            font-size: 20px;
+            padding: 10px 20px;
+            background-color: #0095ff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .result-container button:hover {
+            background-color: #0077cc;
+        }
+        span {
+            font-size: 25px;
+            color: darkblue;
+            font-weight: bold;
+        }
+        p {
+            font-size: 25px;
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Password Generator Result</h1>
+
+    <p>Website Name: <span data-th-text="${password.websiteName}"></span></p>
+    <p>Password: <span data-th-text="${password.password}"></span></p>
+    <tr>
+        <td></td>
+        <td>
+            <a data-th-href="@{/}"><button type="button">Main Page</button></a>
+        </td>
+    </tr>
+</body>
+</html>
+
+
